@@ -26,7 +26,12 @@ var (
 	bleRooms      = make(map[string]*BLERoom)
 )
 
+func isBLERoomCmdEvent(msg []byte) bool {
+	return len(msg) >= 2 && msg[0] == 0x04 && (msg[1] == 0x0e || msg[1] == 0x0f)
+}
+
 func handleBLERoom(w http.ResponseWriter, r *http.Request, sessionId string) {
+	dropCmdEvents := r.URL.Query().Get("dropCmdEvents") == "1"
 	wsConn, err := upgrader.Upgrade(w, r, nil)
 	if err != nil {
 		fmt.Printf("[BLE Room] WS upgrade error: %v\n", err)
@@ -67,16 +72,22 @@ func handleBLERoom(w http.ResponseWriter, r *http.Request, sessionId string) {
 		if messageType != websocket.BinaryMessage {
 			continue
 		}
+		if dropCmdEvents && isBLERoomCmdEvent(msg) {
+			continue
+		}
 		room.Lock()
+		targets := make([]*BLERoomClient, 0, len(room.Clients))
 		for other := range room.Clients {
-			if other == client {
-				continue
+			if other != client {
+				targets = append(targets, other)
 			}
+		}
+		room.Unlock()
+		for _, other := range targets {
 			other.WriteMutex.Lock()
 			_ = other.Conn.WriteMessage(websocket.BinaryMessage, msg)
 			other.WriteMutex.Unlock()
 		}
-		room.Unlock()
 	}
 }
 

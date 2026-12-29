@@ -220,6 +220,8 @@ func main() {
 	http.HandleFunc("/api/thread-gateway", handleThreadGateway)
 	http.HandleFunc("/api/can-gateway", handleCANGateway)
 	http.HandleFunc("/api/radius-gateway", handleRadiusGateway)
+	http.HandleFunc("/api/lora-gateway", handleLoRaGateway)
+	http.HandleFunc("/api/nrf24-gateway", handleNRF24Gateway)
 
 	// Optional SocketCAN bridge for the CAN rooms (CAN_IFACE env, e.g.
 	// vcan0). Unset or unavailable means room-only; never fatal.

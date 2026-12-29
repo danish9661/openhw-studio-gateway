@@ -25,8 +25,10 @@ bridge design is documented in the sbc-emu repo (`docs/gateway-bridge.md`).
 | NAT64 TCP/UDP/ICMP → IPv4 | — | ✅ | — | ✅ |
 | Native global IPv6 egress | — | — | — | — (no v6 upstream in VN) |
 | **Other bridges** | | | | |
-| BLE HCI (`/api/ble-gateway`) | ✅ | ✅ | ✅ | — |
+| BLE HCI (`/api/ble-gateway`; `?dropCmdEvents=1` filters `0x04 0x0E/0x0F`) | ✅ | ✅ | ✅ | — |
 | Thread (`/api/thread-gateway`) | ✅ | ✅ | ✅ | — |
+| LoRa / Sub-GHz (`/api/lora-gateway`) | — | — | ✅ | — |
+| 2.4 GHz nRF24 (`/api/nrf24-gateway`) | — | — | ✅ | — |
 | CAN rooms + SocketCAN (`CAN_IFACE`) | ✅ | ✅ | ✅ | — |
 | RADIUS enterprise Wi-Fi | ✅ | ✅ | ✅ | — |
 | TAP host bridge mode | ✅ | ✅ | ✅ | — |
